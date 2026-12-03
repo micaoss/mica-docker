@@ -156,6 +156,20 @@ if [ "$RC" -eq 0 ] && says "$OUT" "amd64: 1 archive(s) the root lacks, 1 pinned 
     pass "S9 an archive Base pins for other roots is taken: any upstream row of the Base lock is"
 else fail "S9 rc=$RC: $OUT"; fi
 
+# Base keeps an unchanged archive's row at the snapshot it was first pinned from while its
+# apt row moves on: the same bytes under another URL are Base's, other bytes are not.
+OLD=https://snapshot.debian.org/archive/debian/20260801T000000Z
+{ printf '%s\tapp\n' "$(row liba amd64 1 "$OLD")"; printf '%s\tapp\n' "$(row liba arm64 1 "$OLD")"; } >"$TMP/old-rows"
+publish "$TMP/old-rows"
+run
+if [ "$RC" -eq 0 ] && says "$OUT" "amd64: 1 archive(s) the root lacks, 1 pinned by mica-system-base" && says "$OUT" "arm64: 1 archive(s) the root lacks, 1 pinned by mica-system-base"; then
+    pass "S13 an archive Base pins under an older snapshot URL is Base's: name, architecture, version and sha256 identify it"
+else fail "S13 rc=$RC: $OUT"; fi
+printf 'liba\tamd64\t1\t%s\t%s/pool/main/liba_1_amd64.deb\n' "$(D liba-rebuilt)" "$URI" >"$TMP/resolved-amd64"
+run
+if [ "$RC" -ne 0 ] && says "$OUT" "liba	amd64	1	$(D liba-rebuilt)"; then pass "S14 ... and the same name and version with another sha256 is refused"; else fail "S14 rc=$RC: $OUT"; fi
+row liba amd64 1 >"$TMP/resolved-amd64"
+
 publish "$TMP/base-rows"
 depends 'mica-system, liba (>= 2)'
 run

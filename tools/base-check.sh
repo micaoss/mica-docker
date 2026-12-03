@@ -16,7 +16,8 @@
 #      deb/debian-depends; version, SHA256 and URL come from the signed index;
 #   4. each such archive must be an upstream row of the Base lock, whatever
 #      roots it is pinned for (mica-system-base:docs/floor-and-options.md, *The
-#      upstream rows*), or a source row of locks/upstream.lock under an apt URI
+#      upstream rows*), by name, architecture, version and sha256 (Base keeps an
+#      unchanged archive's URL at the snapshot it was first pinned from), or a source row of locks/upstream.lock under an apt URI
 #      with the same columns, the build closure of pins/ aside; a recorded row
 #      that no longer resolves is refused;
 #   5. every Debian dependency deb/mica-docker.control declares is satisfied,
@@ -131,9 +132,15 @@ for arch in amd64 arm64; do
     fi
     rows "${WORK}/resolved-${arch}" >"${WORK}/resolved-${arch}.sorted"
     cat "${WORK}/resolved-${arch}.sorted" >>"${WORK}/resolved-all"
-    from_base="$(comm -12 "${WORK}/resolved-${arch}.sorted" "${WORK}/base-rows" | grep -c . || true)"
-    ours="$(comm -23 "${WORK}/resolved-${arch}.sorted" "${WORK}/base-rows" | comm -12 - "${WORK}/recorded" | grep -c . || true)"
-    unrecorded="$(comm -23 "${WORK}/resolved-${arch}.sorted" "${WORK}/base-rows" | comm -23 - "${WORK}/recorded")"
+    # Base's are matched without the URL; the rest must be our rows exactly.
+    : >"${WORK}/from-base-${arch}"; : >"${WORK}/not-base-${arch}"
+    awk -F'\t' -v yes="${WORK}/from-base-${arch}" -v no="${WORK}/not-base-${arch}" \
+        'FILENAME == ARGV[1] { base[$1 "\t" $2 "\t" $3 "\t" $4] = 1; next }
+         { print > ((($1 "\t" $2 "\t" $3 "\t" $4) in base) ? yes : no) }' \
+        "${WORK}/base-rows" "${WORK}/resolved-${arch}.sorted"
+    from_base="$(grep -c . "${WORK}/from-base-${arch}" || true)"
+    ours="$(comm -12 "${WORK}/not-base-${arch}" "${WORK}/recorded" | grep -c . || true)"
+    unrecorded="$(comm -23 "${WORK}/not-base-${arch}" "${WORK}/recorded")"
     if [ -n "${unrecorded}" ]; then
         printf 'base-check.sh: error: %s: not pinned by mica-system-base %s and not recorded here; record it as a source row of locks/upstream.lock or ask Base to add it under options:\n%s\n' "${arch}" "${TAG}" "${unrecorded}" >&2
         bad=1
