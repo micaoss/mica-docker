@@ -16,7 +16,7 @@ Comment: /etc/docker/daemon.json and the start-up files.
 Files: usr/bin/dockerd usr/bin/docker-proxy
 Copyright: 2012-2017 Docker, Inc.
 License: Apache-2.0
-Comment: moby docker-v29.10.0.
+Comment: moby docker-v29.10.1.
  .
  moby's NOTICE: Docker. Copyright 2012-2017 Docker, Inc. This product includes
  software developed at Docker, Inc. (https://www.docker.com). This product
@@ -34,7 +34,7 @@ Comment: moby docker-v29.10.0.
 Files: usr/bin/docker
 Copyright: 2012-2017 Docker, Inc.
 License: Apache-2.0
-Comment: docker/cli v29.9.3.
+Comment: docker/cli v29.10.1.
  .
  docker/cli's NOTICE: Docker. Copyright 2012-2017 Docker, Inc. This product
  includes software developed at Docker, Inc. (https://www.docker.com). This
@@ -44,7 +44,7 @@ Comment: docker/cli v29.9.3.
 Files: usr/libexec/docker/cli-plugins/docker-compose
 Copyright: 2020 Docker Compose authors
 License: Apache-2.0
-Comment: docker/compose v5.7.1.
+Comment: docker/compose v5.8.1.
  .
  docker/compose's NOTICE: Docker Compose V2. Copyright 2020 Docker Compose
  authors. This product includes software developed at Docker, Inc.
@@ -54,7 +54,7 @@ Files: usr/bin/containerd usr/bin/containerd-shim-runc-v2
 Copyright: The containerd Authors
  2012-2015 Docker, Inc.
 License: Apache-2.0
-Comment: containerd v2.4.2.
+Comment: containerd v2.4.3.
  .
  containerd's NOTICE: Docker. Copyright 2012-2015 Docker, Inc. This product
  includes software developed at Docker, Inc. (https://www.docker.com).
@@ -63,7 +63,7 @@ Files: usr/bin/runc
 Copyright: The runc Authors
  2012-2015 Docker, Inc.
 License: Apache-2.0
-Comment: opencontainers/runc v1.5.3, linked against the system libseccomp.
+Comment: opencontainers/runc v1.6.0, linked against the system libseccomp.
  .
  runc's NOTICE: runc. Copyright 2012-2015 Docker, Inc. This product includes
  software developed at Docker, Inc. (http://www.docker.com).

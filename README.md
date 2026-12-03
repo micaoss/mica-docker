@@ -11,11 +11,11 @@ chosen when the product is built. The release-lock and build rules run in
 
 | Binary | From | Installed as |
 | --- | --- | --- |
-| `dockerd`, `docker-proxy` | moby `docker-v29.9.3` | `/usr/bin/` |
-| `docker` | docker/cli `v29.9.3` | `/usr/bin/docker` |
-| `docker-compose` | docker/compose `v5.7.1` | `/usr/libexec/docker/cli-plugins/docker-compose` (`docker compose`) |
-| `containerd`, `containerd-shim-runc-v2` | containerd `v2.4.2` | `/usr/bin/` |
-| `runc` | opencontainers/runc `v1.5.3`, with seccomp | `/usr/bin/runc` |
+| `dockerd`, `docker-proxy` | moby `docker-v29.10.1` | `/usr/bin/` |
+| `docker` | docker/cli `v29.10.1` | `/usr/bin/docker` |
+| `docker-compose` | docker/compose `v5.8.1` | `/usr/libexec/docker/cli-plugins/docker-compose` (`docker compose`) |
+| `containerd`, `containerd-shim-runc-v2` | containerd `v2.4.3` | `/usr/bin/` |
+| `runc` | opencontainers/runc `v1.6.0`, with seccomp | `/usr/bin/runc` |
 | `docker-init` | krallin/tini `v0.19.0`, static | `/usr/bin/docker-init` |
 
 It also ships `/etc/docker/daemon.json`, `/usr/lib/sysctl.d/50-mica-docker.conf`,
