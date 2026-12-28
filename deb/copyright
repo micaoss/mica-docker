@@ -54,7 +54,7 @@ Files: usr/bin/containerd usr/bin/containerd-shim-runc-v2
 Copyright: The containerd Authors
  2012-2015 Docker, Inc.
 License: Apache-2.0
-Comment: containerd v2.4.3.
+Comment: containerd v2.4.4.
  .
  containerd's NOTICE: Docker. Copyright 2012-2015 Docker, Inc. This product
  includes software developed at Docker, Inc. (https://www.docker.com).
